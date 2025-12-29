@@ -26,10 +26,7 @@ import org.springframework.security.authentication.DisabledException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -150,6 +147,7 @@ public class AuthController {
     public ResponseEntity<LoginResponse> login(@RequestBody LoginRequest loginRequest, HttpServletResponse response){
         //authanticate user
         Authentication authentication=authanticate(loginRequest);
+        System.out.println("authentication: "+authentication);
         User user=userRepo.findByEmail(loginRequest.email()).orElseThrow(()->new ResourceNotFoundExep("User not found"));
         if(!user.isEnabled()){
             throw  new DisabledException("User is not enabled");
@@ -185,12 +183,16 @@ public class AuthController {
 
 
         }catch (Exception e) {
-            throw new BadCredentialsException("Invalid username or password");
+            throw new BadCredentialsException("Invalid username or password from authantication");
         }
     }
 
     @PostMapping("/register")
     public ResponseEntity<UserDto> register(@RequestBody UserDto userDto){
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(userDto));
+    }
+    @GetMapping("/greet")
+    public String greet(){
+        return "Hello this is auth service";
     }
 }

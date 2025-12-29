@@ -33,9 +33,11 @@ spring:
     name: auth-service
 
   datasource:
-    url: jdbc:postgresql://localhost:5432/authDb
-    username: postgres
-    password: Deepak@1213
+    url: jdbc:postgresql://192.168.29.14:5432/dummy1
+#    username: postgres
+#    password: Deepak@1213
+    username: spade_admin
+    password: Spade_Suhora@123
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: HikariPostgresPool
@@ -89,3 +91,10 @@ security:
     cookie-http-only: true
     cookie-same-site: "lax"
     refresh-secret: "$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$10$2a$"
+
+
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://192.168.29.14:8761/eureka/

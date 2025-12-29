@@ -35,6 +35,13 @@ public class User implements UserDetails {
     @Enumerated(EnumType.STRING)
     private Provider provider=Provider.LOCAL;
 
+    @OneToMany(
+            mappedBy = "user",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    private List<RefreshToken> refreshTokens = new ArrayList<>();
+
     @ManyToMany(fetch = FetchType.EAGER)
     @JoinTable(
             name = "user_roles",
