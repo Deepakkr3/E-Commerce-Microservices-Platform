@@ -35,7 +35,7 @@ public class UserServiceImpl implements UserService {
         }
         userDto.setPassword(securityConfig.passwordEncoder().encode(userDto.getPassword()));
         User user=modelMapper.map(userDto,User.class);
-
+        user.setIsEnable(true);
         user.setProvider(user.getProvider()!=null?user.getProvider(): Provider.LOCAL);
        //assign role
         return modelMapper.map(userRepository.save(user),UserDto.class);

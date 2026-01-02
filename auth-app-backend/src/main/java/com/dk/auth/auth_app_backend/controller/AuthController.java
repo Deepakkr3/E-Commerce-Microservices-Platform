@@ -36,6 +36,7 @@ import java.util.UUID;
 @AllArgsConstructor
 @RestController
 @RequestMapping("/api/v1/auth")
+@CrossOrigin(origins = "*")
 public class AuthController {
         private final AuthenticationManager authenticateManager;
     private final AuthService authService;
